@@ -249,6 +249,13 @@ if(CMAKE_CONFIGURATION_TYPES)
               DEPENDS ExecHLSLTests dxexp
               ARGS ${CLANG_TEST_EXTRA_ARGS}
             )
+    add_lit_target("check-clang-taef-exec-warp" "Running lit suite hlsl execution test with D3D WARP from nuget"
+              ${CMAKE_CURRENT_SOURCE_DIR}/taef_exec
+              PARAMS ${CLANG_TEST_PARAMS}
+              adapter=${TAEF_EXEC_ADAPTER}
+              DEPENDS ExecHLSLTests dxexp WarpFromNuget
+              ARGS ${CLANG_TEST_EXTRA_ARGS}
+            )
   endif()
 endif()
 
